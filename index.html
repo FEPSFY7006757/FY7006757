@@ -252,7 +252,8 @@
 
   <script>
     function updateWordCount() {
-      const articleText = Array.from(document.querySelectorAll('main > p:not(#totalWordCount):not(#abstract-text)'))
+      const articleText = Array.from(document.querySelectorAll('main > p:not(#totalWordCount):not(#abstract-text)')
+        ).filter(p => !p.closest('.references'))
         .map(p => p.textContent.trim())
         .join(' ');
       const words = articleText.match(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*/gu) || [];
