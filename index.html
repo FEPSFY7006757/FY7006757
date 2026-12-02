@@ -286,17 +286,25 @@
     }
 
     async function verifyLastUpdatedTime() {
-      const button = document.getElementById('verify-update');
-      button.disabled = true;
-      button.textContent = 'Verifying…';
-      document.getElementById('last-updated').textContent = 'Checking GitHub for the latest commit…';
-      try {
-        await getLastUpdatedTime();
-      } finally {
-        button.disabled = false;
-        button.textContent = 'Verify Last Modified Time';
-      }
+  const button = document.getElementById('verify-update');
+  button.disabled = true;
+  button.textContent = 'Verifying…';
+  document.getElementById('last-updated').textContent = 'Checking GitHub for the latest commit…';
+
+  try {
+    const verified = await getLastUpdatedTime();
+
+    if (verified) {
+      const timestamp = document.getElementById('last-updated').textContent;
+      window.alert(`Verified successfully.\n${timestamp}`);
+    } else {
+      window.alert('Verification failed. See the message on the page for details.');
     }
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Verify Last Modified Time';
+  }
+}
 
     document.addEventListener('DOMContentLoaded', () => {
       updateWordCount();
